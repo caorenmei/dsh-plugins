@@ -1,6 +1,6 @@
 {
   "name": "my-dsh-plugins",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Personal non-builtin DSH plugin pack: my-vscode-agent-bridge and dsh-task-worktree.",
   "type": "module",
   "license": "MIT",

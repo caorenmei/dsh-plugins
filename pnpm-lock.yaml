@@ -1,0 +1,46 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      dsh-task-worktree:
+        specifier: ^0.5.7
+        version: 0.5.7
+      my-vscode-agent-bridge:
+        specifier: github:caorenmei/vscode-opencode-bridge#main&path:/dsh-plugin
+        version: https://codeload.github.com/caorenmei/vscode-opencode-bridge/tar.gz/9fd4a3dc00347963b22bba9cb7066c45a5a86991#path:/dsh-plugin
+
+packages:
+
+  dsh-task-worktree@0.5.7:
+    resolution: {integrity: sha512-YPqds3zwdAmqpcjQc7ZoeK39afqU7rFtgQ8FIAaB1RUpyAB1U5GygFnzLWJJnLHGJat08RsV44Z724nShJ9yng==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@deepseek-ai/cordis': ~4.1.0 || ~4.2.0
+      '@deepseek-ai/dsh-llm': ^0.2.2-rc.1 || ^0.2.2-rc.3 || ^0.2.2-rc.5 || ^0.3.0-rc.1 || ^0.3.0-rc.2 || ^0.3.0-rc.3 || ^0.3.0-rc.4
+      '@deepseek-ai/dsh-session': ^0.2.2-rc.1 || ^0.2.2-rc.3 || ^0.2.2-rc.5 || ^0.3.0-rc.1 || ^0.3.0-rc.2 || ^0.3.0-rc.3 || ^0.3.0-rc.4
+      '@deepseek-ai/dsh-settings': ^0.2.2-rc.1 || ^0.2.2-rc.3 || ^0.2.2-rc.5 || ^0.3.0-rc.1 || ^0.3.0-rc.2 || ^0.3.0-rc.3 || ^0.3.0-rc.4
+      '@deepseek-ai/dsh-subprocess': ^0.2.2-rc.1 || ^0.2.2-rc.3 || ^0.2.2-rc.5 || ^0.3.0-rc.1 || ^0.3.0-rc.2 || ^0.3.0-rc.3 || ^0.3.0-rc.4
+      '@deepseek-ai/dsh-tools': ^0.2.2-rc.1 || ^0.2.2-rc.3 || ^0.2.2-rc.5 || ^0.3.0-rc.1 || ^0.3.0-rc.2 || ^0.3.0-rc.3 || ^0.3.0-rc.4
+      '@deepseek-ai/schemastery': ~3.19.0 || ~3.20.0
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-settings':
+        optional: true
+      '@deepseek-ai/schemastery':
+        optional: true
+
+  my-vscode-agent-bridge@https://codeload.github.com/caorenmei/vscode-opencode-bridge/tar.gz/9fd4a3dc00347963b22bba9cb7066c45a5a86991#path:/dsh-plugin:
+    resolution: {gitHosted: true, integrity: sha512-H9zdHhEd+HgxaJQ0yTHifi8D141CGXJBKZ7XJEg5qwtA0dV81QfmTV5aOLSwt4uEfzXKOBO0r1Dvz7+iNteamg==, path: /dsh-plugin, tarball: https://codeload.github.com/caorenmei/vscode-opencode-bridge/tar.gz/9fd4a3dc00347963b22bba9cb7066c45a5a86991}
+    version: 0.0.1
+    engines: {dsh: ^0.3.0-rc.4}
+
+snapshots:
+
+  dsh-task-worktree@0.5.7: {}
+
+  my-vscode-agent-bridge@https://codeload.github.com/caorenmei/vscode-opencode-bridge/tar.gz/9fd4a3dc00347963b22bba9cb7066c45a5a86991#path:/dsh-plugin: {}
