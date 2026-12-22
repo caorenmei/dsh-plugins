@@ -1,0 +1,5 @@
+- insert:
+    - id: my-vscode-agent-bridge
+      name: my-vscode-agent-bridge
+    - id: dsh-task-worktree
+      name: dsh-task-worktree

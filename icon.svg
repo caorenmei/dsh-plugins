@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M18 6.5L29.5 12.75L18 19L6.5 12.75L18 6.5Z" fill="url(#my-dsh-plugins-pack)"/>
+  <path d="M7.5 18L18 23.75L28.5 18" stroke="url(#my-dsh-plugins-pack)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.5 23.25L18 29L28.5 23.25" stroke="url(#my-dsh-plugins-pack)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="my-dsh-plugins-pack" x1="6.5" y1="6.5" x2="29.5" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67C7FE"/>
+      <stop offset="1" stop-color="#4A65E8"/>
+    </linearGradient>
+  </defs>
+</svg>

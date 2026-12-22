@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "My DSH plugins",
+    "description": "A personal plugin pack that installs and loads two non-builtin DSH plugins together: my-vscode-agent-bridge (Agent Bridge host and browser bridge) and dsh-task-worktree (task-scoped Git worktrees and sidebar panel). Install this pack instead of installing those two bundles individually; installing both duplicates plugin entries and fails route or tool registration. Built-in DSH bundles and personal model/provider settings are not included. Disabling or removing this pack stops or removes both bundled plugins together."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "my-dsh-plugins",
+  "version": "0.1.0",
+  "description": "Personal non-builtin DSH plugin pack: my-vscode-agent-bridge and dsh-task-worktree.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/caorenmei/my-dsh-plugins.git"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "bundle"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "dsh-task-worktree": "^0.5.7",
+    "my-vscode-agent-bridge": "github:caorenmei/vscode-opencode-bridge#main&path:/dsh-plugin"
+  }
+}
