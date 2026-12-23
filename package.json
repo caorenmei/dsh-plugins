@@ -1,7 +1,7 @@
 {
   "name": "my-dsh-plugins",
-  "version": "0.1.1",
-  "description": "Personal non-builtin DSH plugin pack: my-vscode-agent-bridge and dsh-task-worktree.",
+  "version": "0.2.0",
+  "description": "Personal non-builtin DSH plugin pack: my-vscode-agent-bridge, dsh-task-worktree (bundled, disabled by default) and @caorenmei/dsh-worktree-mode.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -32,6 +32,7 @@
     }
   },
   "dependencies": {
+    "@caorenmei/dsh-worktree-mode": "link:../dsh-worktree-mode",
     "dsh-task-worktree": "^0.5.7",
     "my-vscode-agent-bridge": "github:caorenmei/vscode-opencode-bridge#main&path:/dsh-plugin"
   }

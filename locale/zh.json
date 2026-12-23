@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "我的 DSH 插件合集",
-    "description": "个人非内置插件合集，一次安装并加载两个插件：my-vscode-agent-bridge（Agent Bridge 宿主与浏览器桥接）和 dsh-task-worktree（任务级 Git worktree 与侧边栏面板）。请只安装本合集来提供这两个插件，不要再单独安装它们，否则插件条目重复会导致路由或工具注册冲突。不包含 DSH 内置组合包，也不包含个人模型与供应商配置。关闭或移除本合集将同时停用或卸载这两个子插件。"
+    "description": "个人非内置插件合集，一次安装并通过本合集统一挂载以下插件：my-vscode-agent-bridge（Agent Bridge 宿主与浏览器桥接）、@caorenmei/dsh-worktree-mode（标准模式下的本地/工作树与基准分支选择、首消息分支名不可跳过确认与原子工作树创建、侧边栏工作树图标，默认启用），以及随合集一并安装但默认停用的第三方 dsh-task-worktree（避免与 worktree-mode 的选择器和首消息钩子竞争；两者都在合集内，可在插件页手动关闭 worktree-mode 后再开启 dsh-task-worktree 进行切换）。另外挂载内置的 worktree 服务行（来自宿主内置 @deepseek-ai/dsh-experimental-worktree，不在合集内重复安装包）。请只安装本合集来提供这些插件，不要再单独安装其中任何一个 Bundle，否则插件条目重复会导致路由、服务行或工具注册冲突。不包含 DSH 内置组合包，也不包含个人模型与供应商配置。关闭或移除本合集将同时停用或卸载合集挂载的全部子插件行（worktree-mode 与 dsh-task-worktree 也随之一起关闭，第三方 dsh-task-worktree 不再被单独覆盖层控制）。"
   }
 }

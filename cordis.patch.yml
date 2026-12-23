@@ -1,5 +1,27 @@
+# my-dsh-plugins bundle patch layer.
+# my-vscode-agent-bridge and @caorenmei/dsh-worktree-mode are external child packages
+# listed in package.json dependencies; worktree is a built-in DSH service row resolved
+# from the DSH installation (intentionally not duplicated in dependencies).
+
 - insert:
     - id: my-vscode-agent-bridge
       name: my-vscode-agent-bridge
+
+    # Third-party task worktree is installed with this pack but disabled by default so it
+    # does not compete with worktree-mode's selectors and first-message hook. Both rows
+    # belong to this pack and can be toggled manually on the Plugins page.
     - id: dsh-task-worktree
       name: dsh-task-worktree
+      disabled: true
+
+    - id: worktree
+      name: '@deepseek-ai/dsh-experimental-worktree'
+
+    - id: worktree-mode
+      name: '@caorenmei/dsh-worktree-mode'
+      config:
+        candidateCount: 4
+        branchPrefix: ''
+        timeoutMs: 20000
+        maxInputChars: 4000
+        fetchRemote: false
