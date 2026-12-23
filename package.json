@@ -1,7 +1,7 @@
 {
   "name": "my-dsh-plugins",
-  "version": "0.2.3",
-  "description": "Personal non-builtin DSH plugin pack: my-vscode-agent-bridge, dsh-task-worktree (bundled, disabled by default) and @caorenmei/dsh-worktree-mode.",
+  "version": "0.3.2",
+  "description": "Personal non-builtin DSH plugin pack: dsh-vscode-connector, @caorenmei/dsh-worktree-mode, dsh-btw-sidebar (tracking main), and dsh-memory-palace.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -31,9 +31,17 @@
       "patch": "./cordis.patch.yml"
     }
   },
+  "scripts": {
+    "update:btw": "pnpm update dsh-btw-sidebar"
+  },
   "dependencies": {
     "@caorenmei/dsh-worktree-mode": "link:../dsh-worktree-mode",
-    "dsh-task-worktree": "^0.5.7",
-    "my-vscode-agent-bridge": "github:caorenmei/vscode-opencode-bridge#main&path:/dsh-plugin"
+    "dsh-btw-sidebar": "github:TianzeLuo/dsh-btw-sidebar#main",
+    "dsh-memory-palace": "github:lovezi0/dsh-memory-palace#main",
+    "dsh-vscode-connector": "github:caorenmei/dsh-vscode-connector#main"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.4"
   }
 }
