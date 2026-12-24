@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "我的 DSH 插件合集",
-    "description": "个人非内置插件合集，一次安装并通过本合集统一挂载以下插件：dsh-vscode-connector（DSH 连接器：通过统一协议主动连接 vscode-agent-bridge，将文件与行号引用以原生 chip 插入主对话输入框）、@caorenmei/dsh-worktree-mode（标准模式下的本地/工作树与基准分支选择、首消息分支名不可跳过确认与原子工作树创建、侧边栏工作树图标，默认启用）、dsh-btw-sidebar（Codex 风格 /btw：把当前会话在最后完成轮次处分叉到原生右侧栏继续聊，不中断也不污染主对话，关闭标签页自动归档；跟随上游 main 分支最新版本，默认启用），以及 dsh-memory-palace（跨会话持久化的人类可读 Markdown 记忆宫殿：用户级与项目级 MEMORY.md 及 rules 规则注入、memory_* 记忆读写/删除/重整工具、/memory_reorganize 命令、记忆子代理与设置页「记忆」面板；行 id 为 memory-palace，默认启用，默认开启每日工作日志可在设置中关闭）。另外挂载内置的 worktree 服务行（来自宿主内置 @deepseek-ai/dsh-experimental-worktree，不在合集内重复安装包）。请只安装本合集来提供这些插件，不要再单独安装其中任何一个 Bundle，否则插件条目重复会导致路由、服务行或工具注册冲突。不包含 DSH 内置组合包，也不包含个人模型与供应商配置。关闭或移除本合集将同时停用或卸载合集挂载的全部子插件行（已写入磁盘的 Markdown 记忆文件不会被删除）。"
+    "description": "个人非内置插件合集，一次安装并通过本合集统一挂载以下插件：dsh-vscode-connector（DSH 连接器：通过统一协议主动连接 vscode-agent-bridge，将文件与行号引用以原生 chip 插入主对话输入框）、@caorenmei/dsh-worktree-mode（标准模式下的本地/工作树与基准分支选择、首消息分支名不可跳过确认与原子工作树创建、侧边栏工作树图标，默认启用），以及 dsh-btw-sidebar（Codex 风格 /btw：把当前会话在最后完成轮次处分叉到原生右侧栏继续聊，不中断也不污染主对话，关闭标签页自动归档；跟随上游 main 分支最新版本，默认启用）。另外挂载内置的 worktree 服务行（来自宿主内置 @deepseek-ai/dsh-experimental-worktree，不在合集内重复安装包）。请只安装本合集来提供这些插件，不要再单独安装其中任何一个 Bundle，否则插件条目重复会导致路由、服务行或工具注册冲突。不包含 DSH 内置组合包，也不包含个人模型与供应商配置。关闭或移除本合集将同时停用或卸载合集挂载的全部子插件行。"
   }
 }

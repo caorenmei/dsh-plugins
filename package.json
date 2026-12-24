@@ -1,7 +1,7 @@
 {
   "name": "my-dsh-plugins",
-  "version": "0.3.2",
-  "description": "Personal non-builtin DSH plugin pack: dsh-vscode-connector, @caorenmei/dsh-worktree-mode, dsh-btw-sidebar (tracking main), and dsh-memory-palace.",
+  "version": "0.3.3",
+  "description": "Personal non-builtin DSH plugin pack: dsh-vscode-connector, @caorenmei/dsh-worktree-mode, and dsh-btw-sidebar (tracking main).",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -37,11 +37,6 @@
   "dependencies": {
     "@caorenmei/dsh-worktree-mode": "link:../dsh-worktree-mode",
     "dsh-btw-sidebar": "github:TianzeLuo/dsh-btw-sidebar#main",
-    "dsh-memory-palace": "github:lovezi0/dsh-memory-palace#main",
-    "dsh-vscode-connector": "github:caorenmei/dsh-vscode-connector#main"
-  },
-  "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "^0.3.0-rc.4",
-    "@deepseek-ai/dsh-tools": "^0.3.0-rc.4"
+    "dsh-vscode-connector": "git+https://github.com/caorenmei/dsh-vscode-connector.git#main"
   }
 }

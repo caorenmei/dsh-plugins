@@ -1,8 +1,7 @@
 # my-dsh-plugins bundle patch layer.
-# dsh-vscode-connector, @caorenmei/dsh-worktree-mode, dsh-btw-sidebar and dsh-memory-palace
-# are external child packages listed in package.json dependencies; worktree is a built-in
-# DSH service row resolved from the DSH installation (intentionally not duplicated in
-# dependencies).
+# dsh-vscode-connector, @caorenmei/dsh-worktree-mode and dsh-btw-sidebar are external
+# child packages listed in package.json dependencies; worktree is a built-in DSH service
+# row resolved from the DSH installation (intentionally not duplicated in dependencies).
 
 - insert:
     - id: dsh-vscode-connector
@@ -22,9 +21,3 @@
 
     - id: dsh-btw-sidebar
       name: dsh-btw-sidebar
-
-    # Row id must match the entry's exported Cordis `name` ('memory-palace');
-    # package name and client module id are 'dsh-memory-palace'. No config override:
-    # upstream Config schema supplies defaults and Settings UI (.volatile) edits.
-    - id: memory-palace
-      name: dsh-memory-palace
