@@ -1,6 +1,6 @@
 {
   "name": "my-dsh-plugins",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Personal non-builtin DSH plugin pack: dsh-vscode-connector, @caorenmei/dsh-worktree-mode, and dsh-btw-sidebar (tracking main).",
   "type": "module",
   "license": "MIT",
@@ -37,6 +37,6 @@
   "dependencies": {
     "@caorenmei/dsh-worktree-mode": "link:../dsh-worktree-mode",
     "dsh-btw-sidebar": "github:TianzeLuo/dsh-btw-sidebar#main",
-    "dsh-vscode-connector": "git+https://github.com/caorenmei/dsh-vscode-connector.git#main"
+    "dsh-vscode-connector": "link:../dsh-vscode-connector"
   }
 }

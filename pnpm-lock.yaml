@@ -15,8 +15,8 @@ importers:
         specifier: github:TianzeLuo/dsh-btw-sidebar#main
         version: https://codeload.github.com/TianzeLuo/dsh-btw-sidebar/tar.gz/38c5fa97b204b9a79ab8074e7f1b7fbe8c32d576
       dsh-vscode-connector:
-        specifier: git+https://github.com/caorenmei/dsh-vscode-connector.git#main
-        version: git+https://github.com/caorenmei/dsh-vscode-connector.git#6fa18a740bee60adb044aa7f95d8d8b7391fcad6
+        specifier: link:../dsh-vscode-connector
+        version: link:../dsh-vscode-connector
 
 packages:
 
@@ -25,13 +25,6 @@ packages:
     version: 0.1.0
     engines: {dsh: '>=0.2.2-rc.3', node: '>=22.5'}
 
-  dsh-vscode-connector@git+https://github.com/caorenmei/dsh-vscode-connector.git#6fa18a740bee60adb044aa7f95d8d8b7391fcad6:
-    resolution: {commit: 6fa18a740bee60adb044aa7f95d8d8b7391fcad6, repo: https://github.com/caorenmei/dsh-vscode-connector.git, type: git}
-    version: 0.1.2
-    engines: {dsh: ^0.3.0-rc.4}
-
 snapshots:
 
   dsh-btw-sidebar@https://codeload.github.com/TianzeLuo/dsh-btw-sidebar/tar.gz/38c5fa97b204b9a79ab8074e7f1b7fbe8c32d576: {}
-
-  dsh-vscode-connector@git+https://github.com/caorenmei/dsh-vscode-connector.git#6fa18a740bee60adb044aa7f95d8d8b7391fcad6: {}
