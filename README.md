@@ -1,4 +1,4 @@
-# my-dsh-plugins
+# dsh-plugins
 
 个人非内置 DSH 插件合集（一个纯配置型组合包 / meta-bundle）。安装这一个包，会自动安装并通过本合集统一挂载下面列出的子插件，不需要逐个安装。
 
@@ -37,7 +37,7 @@
 ## 重要注意事项
 
 - **不要与单独安装的子插件并存**：本合集已经通过自己的 `cordis.patch.yml` 挂载了 `dsh-vscode-connector`、`worktree`、`worktree-mode`、`workspace-permission`、`notify-me` 和 `workspace-virtual-groups` 行。如果 profile 里还单独安装并启用了 `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@chromoany/dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups` 或 `@caorenmei/dsh-worktree-mode`（以及上游裸包名 `dsh-notify-me`）Bundle，同名行/服务会被重复挂载，导致 Loader 行冲突（如 `notify-me` 或 `workspace-virtual-groups` 重复）、界面重复注入、`/workspace-permission` 命令或本地路由重复注册。请先移除独立 Bundle，只保留本合集。
-- **插件页形态**：插件页只显示 `my-dsh-plugins` 一个合集 Bundle，展开可看到合集内的各插件行；不再有两个独立的子 Bundle 条目。关闭或移除合集将同时停用或移除合集挂载的所有行。
+- **插件页形态**：插件页只显示 `dsh-plugins` 一个合集 Bundle，展开可看到合集内的各插件行；不再有两个独立的子 Bundle 条目。关闭或移除合集将同时停用或移除合集挂载的所有行。
 - **不包含的内容**：不打包第三方插件源码（全部外部子插件均通过 `dependencies` 从 GitHub 或 npm 安装），也不包含个人 `cordis.patch.yml` 里的模型供应商、API Key 环境变量名、默认模型或界面偏好设置。
 - **`dependencies` 键全部带 `@` 作用域（含第三方别名 + 本地补丁约定）**：`package.json` 的 `dependencies` 键**全部以 `@` 开头**。自有三个插件与 `@lkzc19/dsh-workspace-virtual-groups` 本身就是带 `@` 的真实包名；`dsh-notify-me` 上游包名不带 `@`，因此使用**作者小写 scope 的依赖别名键** `@chromoany/dsh-notify-me` 指向 `npm:dsh-notify-me@^1.28.18`，并用 pnpm 官方 `patchedDependencies`（`patches/dsh-notify-me.patch`）在 `pnpm install` 时自动把该包安装后的 `package.json` `name` 和客户端模块 `id` 对齐为 `@chromoany/dsh-notify-me`（DSH `client-modules` 要求行 `name` 与包内 `package.json` 的 `name` 一致才注册客户端 bundle）。`@lkzc19/dsh-workspace-virtual-groups` 无别名，挂载行 `name` 直接写包名，补丁键不写版本或 commit SHA。
 - **关闭并删除 `pnpm-lock.yaml`（不写死 `version`）**：`pnpm-workspace.yaml` 已设置 **`lockfile: false`**，`.gitignore` 已忽略 `pnpm-lock.yaml`，仓库**不生成也不提交锁文件**。这样就不存在锁文件在 `dependencies` 下自动把 `version` 写死为具体 commit SHA / 版本号的问题；每次运行 `pnpm install` 都会实时按 `#main` 分支与 npm 版本范围重新解析最新版本。注：`pnpm-workspace.yaml` 里若有 `minimumReleaseAgeExclude: - dsh-notify-me@1.28.18` 字样，那是 pnpm 11 自动写入的「发布龄 24 小时门禁豁免名单」条目而非版本锁定，版本超过发布时间 24 小时后可随时手动删掉该条目。
@@ -49,12 +49,12 @@
 
 由于部分外部子插件通过 GitHub 分发，而 **pnpm 11 默认开启 `block-exotic-subdeps: true`**（禁止包依赖里的 git 间接依赖），直接把本仓库作为 `github:...` 子依赖安装会被 pnpm 以 `ERR_PNPM_EXOTIC_SUBDEP` 拒绝。因此**推荐本地克隆后用 `link:` 安装本合集**（注意：`link:` 只针对合集自身目录，合集内部的子插件从 GitHub 或 npm 拉取，不使用目录 `link:`）。
 
-前置准备：只需把本仓库 `my-dsh-plugins` 克隆到本地（不要求子插件作为同级目录存在），并在合集目录安装好自身 `node_modules`（无锁文件）：
+前置准备：只需把本仓库 `dsh-plugins` 克隆到本地（不要求子插件作为同级目录存在），并在合集目录安装好自身 `node_modules`（无锁文件）：
 
-1. 在合集目录 `my-dsh-plugins` 执行一次 `pnpm install`：
+1. 在合集目录 `dsh-plugins` 执行一次 `pnpm install`：
 
    ```powershell
-   cd D:\Users\caoren\source\repos\my-dsh-plugins
+   cd D:\Users\caoren\source\repos\dsh-plugins
    pnpm install   # 拉取 git 子插件，并按 prepare 自动构建含 lib/ 的包
    ```
 
@@ -63,19 +63,19 @@
 2. 在 DSH 的 **插件** 页「添加插件」（或 `plugin_manager` 的 `install_bundle`）中只添加合集一个包的 **`link:` 绝对路径**：
 
    ```text
-   link:D:\Users\caoren\source\repos\my-dsh-plugins
+   link:D:\Users\caoren\source\repos\dsh-plugins
    ```
 
    **不要再单独添加这五个子插件（`@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@caorenmei/dsh-worktree-mode`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`）各自的 GitHub、npm 或本地 Bundle**，否则同一插件会被重复挂载。
 
 注意事项：
-- 合集通过 `link:` 链接到 profile，因此**不要移动或删除 `my-dsh-plugins` 目录本身**（子插件安装到合集自己的 `node_modules`，不依赖本地同级子仓库目录）；修改合集 `package.json` 的 `dependencies` 或 `cordis.patch.yml` 后，先在合集目录执行 `pnpm install` 更新 `node_modules`，再重载本合集。
+- 合集通过 `link:` 链接到 profile，因此**不要移动或删除 `dsh-plugins` 目录本身**（子插件安装到合集自己的 `node_modules`，不依赖本地同级子仓库目录）；修改合集 `package.json` 的 `dependencies` 或 `cordis.patch.yml` 后，先在合集目录执行 `pnpm install` 更新 `node_modules`，再重载本合集。
 - 对 Desktop 的 `desktop` profile，优先使用插件页或 `plugin_manager` 工具安装。
 
 ### 方式二：直接从 GitHub 地址安装（受 pnpm 子依赖策略约束）
 
 ```text
-github:caorenmei/my-dsh-plugins#main
+github:caorenmei/dsh-plugins#main
 ```
 
 注意：多个子插件是 git 子依赖，直接从 GitHub 把本合集作为 `github:...` 子依赖安装会受 pnpm 11 `blockExoticSubdeps` 限制（以及远端构建脚本审批策略限制）。因此请使用**方式一（本地目录链接安装）**。
@@ -92,7 +92,7 @@ github:caorenmei/my-dsh-plugins#main
 因为本仓库 **`lockfile: false` 且不保留 `pnpm-lock.yaml`**，没有锁文件缓存旧 commit 的问题——**直接运行 `pnpm install` 就会重新解析所有 `#main` 分支的最新提交与 npm 范围最新版本**（含 `lib/` 的 git 包会自动执行 `prepare` 重编译）：
 
 ```powershell
-cd D:\Users\caoren\source\repos\my-dsh-plugins
+cd D:\Users\caoren\source\repos\dsh-plugins
 pnpm install               # 或 pnpm run update:plugins（等价命令）
 ```
 

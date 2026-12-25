@@ -1,12 +1,12 @@
 {
-  "name": "my-dsh-plugins",
-  "version": "0.3.10",
+  "name": "dsh-plugins",
+  "version": "0.3.11",
   "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @chromoany/dsh-notify-me, and @lkzc19/dsh-workspace-virtual-groups.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/caorenmei/my-dsh-plugins.git"
+    "url": "https://github.com/caorenmei/dsh-plugins.git"
   },
   "keywords": [
     "dsh",

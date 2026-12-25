@@ -1,4 +1,4 @@
-# my-dsh-plugins bundle patch layer.
+# dsh-plugins bundle patch layer.
 # External child packages are listed in package.json dependencies under author-scoped
 # names (third-party package uses a scoped npm alias key matching row `name` below).
 # worktree is a built-in DSH service row resolved from the DSH installation
