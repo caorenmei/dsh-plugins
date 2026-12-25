@@ -29,3 +29,8 @@
     - id: notify-me
       name: '@chromoany/dsh-notify-me'
       config: {}
+
+    # Sidebar virtual workspace groups; row id matches upstream patch.
+    - id: workspace-virtual-groups
+      name: '@lkzc19/dsh-workspace-virtual-groups'
+      config: {}

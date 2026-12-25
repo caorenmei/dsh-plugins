@@ -10,6 +10,7 @@
 | `@caorenmei/dsh-worktree-mode`（行 id `worktree-mode`） | `github:caorenmei/dsh-worktree-mode#main` | 启用 | 标准模式下的「本地 / 工作树」与「基准分支」下拉、首消息分支名强制确认与原子工作树创建、侧边栏工作树图标 | [dsh-worktree-mode](https://github.com/caorenmei/dsh-worktree-mode) |
 | `@caorenmei/dsh-workspace-permission`（行 id `workspace-permission`） | `github:caorenmei/dsh-workspace-permission#main` | 启用 | 按工作区 `.dsh/permission.json`（Claude Code `permissions` 风格）扩展沙箱权限：`additionalDirectories` 额外可写目录、子进程直接提权（`allow` 命令命中时按 `allowTargetMode` 运行）/自动批准、`deny`/`ask` 规则（优先级 `deny > ask > allow`），热重载与 `/workspace-permission` 命令 | [dsh-workspace-permission](https://github.com/caorenmei/dsh-workspace-permission) |
 | `@chromoany/dsh-notify-me`（别名键，上游 npm 包名 `dsh-notify-me`；行 id `notify-me`） | `npm:dsh-notify-me@^1.28.18` | 启用 | 桌面/系统消息提醒：离开 DSH 页面也能收到「需要你操作」与「回复完成」提醒（系统通知、提示音、标签页标题标记），支持审批快捷按钮；Windows 原生通知默认开启 | [dsh-notify-me](https://github.com/chromoany/dsh-notify-me) |
+| `@lkzc19/dsh-workspace-virtual-groups`（行 id `workspace-virtual-groups`） | `^0.4.0`（npm） | 启用 | 侧边栏工作区手动虚拟分组：内置默认组、多层嵌套创建/重命名/删除、拖拽归组与排序；「视图选项 → 分组方式」可选「按虚拟分组」，项目仍在原目录、不改官方工作区数据 | [dsh-workspace-virtual-groups](https://github.com/lkzc19/dsh-workspace-virtual-groups) |
 | 内置行 `worktree`（`@deepseek-ai/dsh-experimental-worktree`） | 无（宿主内置包） | 启用 | 内置 `worktrees` 服务与 `workingDirectory` 集成，供 `worktree-mode` 调用 | DSH 安装目录内置 |
 
 关于 `worktree` 内置行：它解析自当前 DSH 安装目录自带的 `@deepseek-ai/dsh-experimental-worktree`，因此**故意不写进本合集的 `dependencies`**——避免从 npm 拉取第二份副本导致 `worktrees` 服务或模块实例重复。
@@ -27,14 +28,18 @@
 - **默认配置行为**（合集传 `config: {}`，由插件内建默认值填充）：Windows 原生 WinRT 系统通知 `winToast.enabled: true`（审批带「同意 / 拒绝」按钮，首次使用时自动注册当前用户协议与图标，无需管理员权限）；Host 无页面兜底推送 `hostFallback.enabled` 默认关；同源外部网关转发 `relay.enabled` 默认关；`allowedOrigins: []` 仅放行本机回环来源，安全稳妥。
 - **设置页**：安装后可在 DSH 设置页开启/调整系统通知、提示音、标题标记与通知语言。
 
+关于 `@lkzc19/dsh-workspace-virtual-groups`（侧边栏虚拟分组，上游 `lkzc19/dsh-workspace-virtual-groups`）：
+- **走 npm 预构建包安装**：上游明确说明 `lib/` 构建产物不入 GitHub 库（git URL 直装拿不到 `lib/`），因此直接使用 npm registry 的 `^0.4.0`（含官方预构建的 `lib/index.js` 与 `lib/client.js`，`package.json` 的 `name` 本身即为 `@lkzc19/dsh-workspace-virtual-groups`，无需别名或补丁）。
+- **数据独立**：分组与排序保存在 `$DSH_HOME/workspace-virtual-groups.manual.json`，不修改官方工作区数据；侧边栏「视图选项 → 分组方式」切到「按虚拟分组」即生效，选其他模式随时切回官方分组。
+
 兼容目标 DSH 版本：`^0.3.0-rc.4`（各子插件自身的 `engines.dsh` 检查仍会独立执行）。
 
 ## 重要注意事项
 
-- **不要与单独安装的子插件并存**：本合集已经通过自己的 `cordis.patch.yml` 挂载了 `dsh-vscode-connector`、`worktree`、`worktree-mode`、`workspace-permission` 和 `notify-me` 行。如果 profile 里还单独安装并启用了 `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@chromoany/dsh-notify-me` 或 `@caorenmei/dsh-worktree-mode`（以及上游裸包名 `dsh-notify-me`）Bundle，同名行/服务会被重复挂载，导致 Loader 行冲突（如 `notify-me` 重复）、通知弹窗翻倍、`/workspace-permission` 命令或本地路由重复注册。请先移除独立 Bundle，只保留本合集。
+- **不要与单独安装的子插件并存**：本合集已经通过自己的 `cordis.patch.yml` 挂载了 `dsh-vscode-connector`、`worktree`、`worktree-mode`、`workspace-permission`、`notify-me` 和 `workspace-virtual-groups` 行。如果 profile 里还单独安装并启用了 `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@chromoany/dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups` 或 `@caorenmei/dsh-worktree-mode`（以及上游裸包名 `dsh-notify-me`）Bundle，同名行/服务会被重复挂载，导致 Loader 行冲突（如 `notify-me` 或 `workspace-virtual-groups` 重复）、界面重复注入、`/workspace-permission` 命令或本地路由重复注册。请先移除独立 Bundle，只保留本合集。
 - **插件页形态**：插件页只显示 `my-dsh-plugins` 一个合集 Bundle，展开可看到合集内的各插件行；不再有两个独立的子 Bundle 条目。关闭或移除合集将同时停用或移除合集挂载的所有行。
 - **不包含的内容**：不打包第三方插件源码（全部外部子插件均通过 `dependencies` 从 GitHub 或 npm 安装），也不包含个人 `cordis.patch.yml` 里的模型供应商、API Key 环境变量名、默认模型或界面偏好设置。
-- **`dependencies` 键全部带 `@` 作用域（含第三方别名 + 本地补丁约定）**：`package.json` 的 `dependencies` 键**全部以 `@` 开头**。自有三个插件本身就是 `@caorenmei/...` 真实包名；第三方插件 `dsh-notify-me` 上游包名不带 `@`，因此使用**作者小写 scope 的依赖别名键**：`@chromoany/dsh-notify-me` 指向 `npm:dsh-notify-me@^1.28.18`。对应的挂载行 `name` 写这个别名键，行 `id` 保持上游行 id（`notify-me`）不变。另外，DSH 的 `client-modules` 要求行 `name` 与包内 `package.json` 的 `name` 一致才会注册浏览器 client bundle，所以本仓库用 pnpm 官方 `patchedDependencies`（`patches/dsh-notify-me.patch`）在 `pnpm install` 时自动把该包安装后的 `package.json` `name` 和客户端模块 `id` 对齐为 `@chromoany/dsh-notify-me`（补丁键不写版本、不带 commit SHA，随上游版本范围更新自动套用）。若上游改动了补丁上下文导致应用失败，重新生成对应 patch 即可。
+- **`dependencies` 键全部带 `@` 作用域（含第三方别名 + 本地补丁约定）**：`package.json` 的 `dependencies` 键**全部以 `@` 开头**。自有三个插件与 `@lkzc19/dsh-workspace-virtual-groups` 本身就是带 `@` 的真实包名；`dsh-notify-me` 上游包名不带 `@`，因此使用**作者小写 scope 的依赖别名键** `@chromoany/dsh-notify-me` 指向 `npm:dsh-notify-me@^1.28.18`，并用 pnpm 官方 `patchedDependencies`（`patches/dsh-notify-me.patch`）在 `pnpm install` 时自动把该包安装后的 `package.json` `name` 和客户端模块 `id` 对齐为 `@chromoany/dsh-notify-me`（DSH `client-modules` 要求行 `name` 与包内 `package.json` 的 `name` 一致才注册客户端 bundle）。`@lkzc19/dsh-workspace-virtual-groups` 无别名，挂载行 `name` 直接写包名，补丁键不写版本或 commit SHA。
 - **关闭并删除 `pnpm-lock.yaml`（不写死 `version`）**：`pnpm-workspace.yaml` 已设置 **`lockfile: false`**，`.gitignore` 已忽略 `pnpm-lock.yaml`，仓库**不生成也不提交锁文件**。这样就不存在锁文件在 `dependencies` 下自动把 `version` 写死为具体 commit SHA / 版本号的问题；每次运行 `pnpm install` 都会实时按 `#main` 分支与 npm 版本范围重新解析最新版本。注：`pnpm-workspace.yaml` 里若有 `minimumReleaseAgeExclude: - dsh-notify-me@1.28.18` 字样，那是 pnpm 11 自动写入的「发布龄 24 小时门禁豁免名单」条目而非版本锁定，版本超过发布时间 24 小时后可随时手动删掉该条目。
 - **GitHub 子依赖与自动构建**：`dsh-worktree-mode` 和 `dsh-workspace-permission` 的 `lib/` 构建产物不入库，通过各自 `package.json` 的 `prepare` 脚本在 `pnpm install` 拉取 git 依赖时自动构建；`pnpm-workspace.yaml` 的 `allowBuilds` 已按 `包名@git+https://github.com/...git` 键放行这两个仓库的构建。注意 `dsh-worktree-mode` 的 `prepare` 内部会再调用一次 `pnpm install`，因此执行 `pnpm install` 时 **PATH 中需要有可执行的 `pnpm` 命令**（本机若直接用 `node .../pnpm.mjs` 而没有全局 `pnpm`，请先放一个指向该 `pnpm.mjs` 的临时 `pnpm.cmd` 到 PATH 目录）。
 
@@ -61,7 +66,7 @@
    link:D:\Users\caoren\source\repos\my-dsh-plugins
    ```
 
-   **不要再单独添加这四个子插件（`@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@caorenmei/dsh-worktree-mode`、`dsh-notify-me`）各自的 GitHub、npm 或本地 Bundle**，否则同一插件会被重复挂载。
+   **不要再单独添加这五个子插件（`@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@caorenmei/dsh-worktree-mode`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`）各自的 GitHub、npm 或本地 Bundle**，否则同一插件会被重复挂载。
 
 注意事项：
 - 合集通过 `link:` 链接到 profile，因此**不要移动或删除 `my-dsh-plugins` 目录本身**（子插件安装到合集自己的 `node_modules`，不依赖本地同级子仓库目录）；修改合集 `package.json` 的 `dependencies` 或 `cordis.patch.yml` 后，先在合集目录执行 `pnpm install` 更新 `node_modules`，再重载本合集。
@@ -80,6 +85,7 @@ github:caorenmei/my-dsh-plugins#main
 本合集采用以下版本引用策略（**全部不写死具体版本/commit，且关闭 lockfile**）：
 - `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-worktree-mode`、`@caorenmei/dsh-workspace-permission` 使用 `github:caorenmei/<repo>#main` 跟踪各自 GitHub 仓库的 **`main` 分支**；
 - `@chromoany/dsh-notify-me`（上游 npm 包 `dsh-notify-me`）使用 `npm:dsh-notify-me@^1.28.18` 跟踪 npm 兼容范围内的最新发布版本（不写死补丁版本号）。
+- `@lkzc19/dsh-workspace-virtual-groups` 使用 npm 版本范围 `^0.4.0` 跟踪 npm 兼容范围内的最新发布版本（不写死补丁版本号）。
 
 ### 如何拉取所有子插件的最新版本
 
