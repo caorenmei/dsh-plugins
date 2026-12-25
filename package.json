@@ -36,9 +36,9 @@
     "update:custom": "pnpm update @caorenmei/dsh-vscode-connector @caorenmei/dsh-workspace-permission @caorenmei/dsh-worktree-mode"
   },
   "dependencies": {
-    "@caorenmei/dsh-vscode-connector": "git+https://github.com/caorenmei/dsh-vscode-connector.git#main",
-    "@caorenmei/dsh-workspace-permission": "git+https://github.com/caorenmei/dsh-workspace-permission.git#main",
-    "@caorenmei/dsh-worktree-mode": "git+https://github.com/caorenmei/dsh-worktree-mode.git#main",
+    "@caorenmei/dsh-vscode-connector": "github:caorenmei/dsh-vscode-connector#main",
+    "@caorenmei/dsh-workspace-permission": "github:caorenmei/dsh-workspace-permission#main",
+    "@caorenmei/dsh-worktree-mode": "github:caorenmei/dsh-worktree-mode#main",
     "dsh-btw-sidebar": "github:TianzeLuo/dsh-btw-sidebar#main"
   }
 }

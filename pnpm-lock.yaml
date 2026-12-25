@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@caorenmei/dsh-vscode-connector':
-        specifier: git+https://github.com/caorenmei/dsh-vscode-connector.git#main
+        specifier: github:caorenmei/dsh-vscode-connector#main
         version: https://codeload.github.com/caorenmei/dsh-vscode-connector/tar.gz/329399af0a15116432c460906bf91d6ac2058eb7
       '@caorenmei/dsh-workspace-permission':
-        specifier: git+https://github.com/caorenmei/dsh-workspace-permission.git#main
-        version: git+https://github.com/caorenmei/dsh-workspace-permission.git#fee897f9a35a2d7f777d4dd4d231d1e17014242b
+        specifier: github:caorenmei/dsh-workspace-permission#main
+        version: https://codeload.github.com/caorenmei/dsh-workspace-permission/tar.gz/f1a55e2e47b71f79265c69298a57d5232be5cf99
       '@caorenmei/dsh-worktree-mode':
-        specifier: git+https://github.com/caorenmei/dsh-worktree-mode.git#main
+        specifier: github:caorenmei/dsh-worktree-mode#main
         version: https://codeload.github.com/caorenmei/dsh-worktree-mode/tar.gz/779cf061e371aea7ba37d6cc5aa690471bdbd811
       dsh-btw-sidebar:
         specifier: github:TianzeLuo/dsh-btw-sidebar#main
@@ -28,8 +28,8 @@ packages:
     version: 0.1.2
     engines: {dsh: ^0.3.0-rc.4}
 
-  '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git#fee897f9a35a2d7f777d4dd4d231d1e17014242b':
-    resolution: {commit: fee897f9a35a2d7f777d4dd4d231d1e17014242b, repo: https://github.com/caorenmei/dsh-workspace-permission.git, type: git}
+  '@caorenmei/dsh-workspace-permission@https://codeload.github.com/caorenmei/dsh-workspace-permission/tar.gz/f1a55e2e47b71f79265c69298a57d5232be5cf99':
+    resolution: {gitHosted: true, integrity: sha512-+ap7HJA2myCSMczprL8XNEWChFLzLYBReGToR3sdgyjiWB9kCBnf59qHW7yI6Ls5IOVw80TLuv2hHF9XvjEG7Q==, tarball: https://codeload.github.com/caorenmei/dsh-workspace-permission/tar.gz/f1a55e2e47b71f79265c69298a57d5232be5cf99}
     version: 0.1.0
     engines: {dsh: ^0.3.0-rc.4}
 
@@ -56,7 +56,7 @@ snapshots:
 
   '@caorenmei/dsh-vscode-connector@https://codeload.github.com/caorenmei/dsh-vscode-connector/tar.gz/329399af0a15116432c460906bf91d6ac2058eb7': {}
 
-  '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git#fee897f9a35a2d7f777d4dd4d231d1e17014242b': {}
+  '@caorenmei/dsh-workspace-permission@https://codeload.github.com/caorenmei/dsh-workspace-permission/tar.gz/f1a55e2e47b71f79265c69298a57d5232be5cf99': {}
 
   '@caorenmei/dsh-worktree-mode@https://codeload.github.com/caorenmei/dsh-worktree-mode/tar.gz/779cf061e371aea7ba37d6cc5aa690471bdbd811':
     dependencies:
