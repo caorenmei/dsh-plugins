@@ -1,6 +1,6 @@
 # my-dsh-plugins bundle patch layer.
-# @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode
-# and dsh-btw-sidebar are external child packages listed in package.json dependencies;
+# External child packages are listed in package.json dependencies under author-scoped
+# names (third-party package uses a scoped npm alias key matching row `name` below).
 # worktree is a built-in DSH service row resolved from the DSH installation
 # (intentionally not duplicated in dependencies).
 
@@ -20,10 +20,12 @@
         maxInputChars: 4000
         fetchRemote: false
 
-    - id: dsh-btw-sidebar
-      name: dsh-btw-sidebar
-
     # Workspace .dsh/permission.json rules; row id and empty config match upstream patch.
     - id: workspace-permission
       name: '@caorenmei/dsh-workspace-permission'
+      config: {}
+
+    # Desktop notification alerts; row id matches upstream patch (notify-me).
+    - id: notify-me
+      name: '@chromoany/dsh-notify-me'
       config: {}

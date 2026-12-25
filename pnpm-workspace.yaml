@@ -3,6 +3,11 @@ packages:
 
 nodeLinker: hoisted
 autoInstallPeers: false
+lockfile: false
+patchedDependencies:
+  'dsh-notify-me': patches/dsh-notify-me.patch
 allowBuilds:
   '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git': true
   '@caorenmei/dsh-worktree-mode@git+https://github.com/caorenmei/dsh-worktree-mode.git': true
+minimumReleaseAgeExclude:
+  - dsh-notify-me@1.28.18
