@@ -1,11 +1,12 @@
 # my-dsh-plugins bundle patch layer.
-# dsh-vscode-connector, @caorenmei/dsh-worktree-mode and dsh-btw-sidebar are external
-# child packages listed in package.json dependencies; worktree is a built-in DSH service
-# row resolved from the DSH installation (intentionally not duplicated in dependencies).
+# @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode
+# and dsh-btw-sidebar are external child packages listed in package.json dependencies;
+# worktree is a built-in DSH service row resolved from the DSH installation
+# (intentionally not duplicated in dependencies).
 
 - insert:
     - id: dsh-vscode-connector
-      name: dsh-vscode-connector
+      name: '@caorenmei/dsh-vscode-connector'
 
     - id: worktree
       name: '@deepseek-ai/dsh-experimental-worktree'
@@ -21,3 +22,8 @@
 
     - id: dsh-btw-sidebar
       name: dsh-btw-sidebar
+
+    # Workspace .dsh/permission.json rules; row id and empty config match upstream patch.
+    - id: workspace-permission
+      name: '@caorenmei/dsh-workspace-permission'
+      config: {}

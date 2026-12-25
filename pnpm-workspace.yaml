@@ -3,3 +3,6 @@ packages:
 
 nodeLinker: hoisted
 autoInstallPeers: false
+allowBuilds:
+  '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git': true
+  '@caorenmei/dsh-worktree-mode@git+https://github.com/caorenmei/dsh-worktree-mode.git': true

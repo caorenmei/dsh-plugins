@@ -1,7 +1,7 @@
 {
   "name": "my-dsh-plugins",
-  "version": "0.3.4",
-  "description": "Personal non-builtin DSH plugin pack: dsh-vscode-connector, @caorenmei/dsh-worktree-mode, and dsh-btw-sidebar (tracking main).",
+  "version": "0.3.7",
+  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, and dsh-btw-sidebar (all from GitHub main).",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -32,11 +32,13 @@
     }
   },
   "scripts": {
-    "update:btw": "pnpm update dsh-btw-sidebar"
+    "update:btw": "pnpm update dsh-btw-sidebar",
+    "update:custom": "pnpm update @caorenmei/dsh-vscode-connector @caorenmei/dsh-workspace-permission @caorenmei/dsh-worktree-mode"
   },
   "dependencies": {
-    "@caorenmei/dsh-worktree-mode": "link:../dsh-worktree-mode",
-    "dsh-btw-sidebar": "github:TianzeLuo/dsh-btw-sidebar#main",
-    "dsh-vscode-connector": "link:../dsh-vscode-connector"
+    "@caorenmei/dsh-vscode-connector": "git+https://github.com/caorenmei/dsh-vscode-connector.git#main",
+    "@caorenmei/dsh-workspace-permission": "git+https://github.com/caorenmei/dsh-workspace-permission.git#main",
+    "@caorenmei/dsh-worktree-mode": "git+https://github.com/caorenmei/dsh-worktree-mode.git#main",
+    "dsh-btw-sidebar": "github:TianzeLuo/dsh-btw-sidebar#main"
   }
 }

@@ -8,17 +8,44 @@ importers:
 
   .:
     dependencies:
+      '@caorenmei/dsh-vscode-connector':
+        specifier: git+https://github.com/caorenmei/dsh-vscode-connector.git#main
+        version: https://codeload.github.com/caorenmei/dsh-vscode-connector/tar.gz/329399af0a15116432c460906bf91d6ac2058eb7
+      '@caorenmei/dsh-workspace-permission':
+        specifier: git+https://github.com/caorenmei/dsh-workspace-permission.git#main
+        version: git+https://github.com/caorenmei/dsh-workspace-permission.git#fee897f9a35a2d7f777d4dd4d231d1e17014242b
       '@caorenmei/dsh-worktree-mode':
-        specifier: link:../dsh-worktree-mode
-        version: link:../dsh-worktree-mode
+        specifier: git+https://github.com/caorenmei/dsh-worktree-mode.git#main
+        version: https://codeload.github.com/caorenmei/dsh-worktree-mode/tar.gz/779cf061e371aea7ba37d6cc5aa690471bdbd811
       dsh-btw-sidebar:
         specifier: github:TianzeLuo/dsh-btw-sidebar#main
         version: https://codeload.github.com/TianzeLuo/dsh-btw-sidebar/tar.gz/38c5fa97b204b9a79ab8074e7f1b7fbe8c32d576
-      dsh-vscode-connector:
-        specifier: link:../dsh-vscode-connector
-        version: link:../dsh-vscode-connector
 
 packages:
+
+  '@caorenmei/dsh-vscode-connector@https://codeload.github.com/caorenmei/dsh-vscode-connector/tar.gz/329399af0a15116432c460906bf91d6ac2058eb7':
+    resolution: {gitHosted: true, integrity: sha512-jlLZ5falzqeKrLsw9nz2Hbfp/7LOjUQ9ckRQxTL72mX3MaKiqyZiwHtWsvY67U0A5mYQChVTANPUGtoJapOEXQ==, tarball: https://codeload.github.com/caorenmei/dsh-vscode-connector/tar.gz/329399af0a15116432c460906bf91d6ac2058eb7}
+    version: 0.1.2
+    engines: {dsh: ^0.3.0-rc.4}
+
+  '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git#fee897f9a35a2d7f777d4dd4d231d1e17014242b':
+    resolution: {commit: fee897f9a35a2d7f777d4dd4d231d1e17014242b, repo: https://github.com/caorenmei/dsh-workspace-permission.git, type: git}
+    version: 0.1.0
+    engines: {dsh: ^0.3.0-rc.4}
+
+  '@caorenmei/dsh-worktree-mode@https://codeload.github.com/caorenmei/dsh-worktree-mode/tar.gz/779cf061e371aea7ba37d6cc5aa690471bdbd811':
+    resolution: {gitHosted: true, integrity: sha512-sGuqD6YszJI5wxOdQJfR28Q2fYekMjm/QCIJa/WAD1e0X+mXWx0H7f353x56Q+RidIpetJXkM4N0Dcj/TZL76A==, tarball: https://codeload.github.com/caorenmei/dsh-worktree-mode/tar.gz/779cf061e371aea7ba37d6cc5aa690471bdbd811}
+    version: 0.5.0
+    engines: {dsh: ^0.3.0-rc.4, node: ^24.22.3 || >=26.13.1}
+
+  '@deepseek-ai/cosmokit@1.10.1':
+    resolution: {integrity: sha512-Bt+qKeTm3T+07KAgycJ4CovtSOBeb3XVxqDGa6tKj/UR7qaw2qFeXvGEzdfziQ2pBNSEO21myoREMI6Yy4XyxA==}
+
+  '@deepseek-ai/schemastery@3.20.1':
+    resolution: {integrity: sha512-VO/7ZNkNYFUgyZu/ncJBvBmSI6K9WIdUbPByaFxHHANPS+89XTOYBNffU3MWJv6V9ZT0LfmaQDHzW8G8zrxZOQ==}
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
   dsh-btw-sidebar@https://codeload.github.com/TianzeLuo/dsh-btw-sidebar/tar.gz/38c5fa97b204b9a79ab8074e7f1b7fbe8c32d576:
     resolution: {gitHosted: true, integrity: sha512-Jwz0OTD56As+uh+SCSJF0JAVCoLlyBpxDoMRsbHH9fz+MUcsqrF9vubVHQcdc9+MYZowrClHiQcWbLyZE1LX4Q==, tarball: https://codeload.github.com/TianzeLuo/dsh-btw-sidebar/tar.gz/38c5fa97b204b9a79ab8074e7f1b7fbe8c32d576}
@@ -26,5 +53,22 @@ packages:
     engines: {dsh: '>=0.2.2-rc.3', node: '>=22.5'}
 
 snapshots:
+
+  '@caorenmei/dsh-vscode-connector@https://codeload.github.com/caorenmei/dsh-vscode-connector/tar.gz/329399af0a15116432c460906bf91d6ac2058eb7': {}
+
+  '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git#fee897f9a35a2d7f777d4dd4d231d1e17014242b': {}
+
+  '@caorenmei/dsh-worktree-mode@https://codeload.github.com/caorenmei/dsh-worktree-mode/tar.gz/779cf061e371aea7ba37d6cc5aa690471bdbd811':
+    dependencies:
+      '@deepseek-ai/schemastery': 3.20.1
+
+  '@deepseek-ai/cosmokit@1.10.1': {}
+
+  '@deepseek-ai/schemastery@3.20.1':
+    dependencies:
+      '@deepseek-ai/cosmokit': 1.10.1
+      '@standard-schema/spec': 1.1.0
+
+  '@standard-schema/spec@1.1.0': {}
 
   dsh-btw-sidebar@https://codeload.github.com/TianzeLuo/dsh-btw-sidebar/tar.gz/38c5fa97b204b9a79ab8074e7f1b7fbe8c32d576: {}
