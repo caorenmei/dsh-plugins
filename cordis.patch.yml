@@ -1,7 +1,7 @@
 # dsh-plugins bundle patch layer.
 # External child packages are listed in package.json dependencies under their
 # installed package names: author-scoped names or scoped npm aliases matching the
-# row `name` below; dsh-group-status uses its native unscoped package name.
+# row `name` below.
 # worktree is a built-in DSH service row resolved from the DSH installation
 # (intentionally not duplicated in dependencies).
 
@@ -36,15 +36,8 @@
       name: '@lkzc19/dsh-workspace-virtual-groups'
       config: {}
 
-    # Sidebar collapsed-group aggregated status badges; row id, package name,
-    # and client module id are all dsh-group-status upstream.
-    - id: dsh-group-status
-      name: dsh-group-status
+    # Icon-only status on virtual workspace groups and their workspace rows.
+    # Works on top of workspace-virtual-groups; does not replace the sidebar.
+    - id: workspace-status
+      name: '@caorenmei/dsh-workspace-status'
       config: {}
-
-# dsh-group-status replaces the official sidebar workspace UI in the same slot;
-# replicate the upstream bundle patch's disable of the official ui-workspace row
-# (the collection mounts the dependency as a row, so the dependency's own bundle
-# patch is not applied by the profile).
-- id: ui-workspace
-  disabled: true

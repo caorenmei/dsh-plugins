@@ -7,6 +7,7 @@ lockfile: false
 patchedDependencies:
   'dsh-notify-me': patches/dsh-notify-me.patch
 allowBuilds:
+  '@caorenmei/dsh-workspace-status@git+https://github.com/caorenmei/dsh-workspace-status.git': true
   '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git': true
   '@caorenmei/dsh-worktree-mode@git+https://github.com/caorenmei/dsh-worktree-mode.git': true
 minimumReleaseAgeExclude:
