@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugins",
-  "version": "0.4.0",
-  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @chromoany/dsh-notify-me, @lkzc19/dsh-workspace-virtual-groups, and @caorenmei/dsh-workspace-status.",
+  "version": "0.4.1",
+  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, dsh-remote, dsh-no-enter-send, and dsh-mobile-plugin.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -38,8 +38,11 @@
     "@caorenmei/dsh-vscode-connector": "github:caorenmei/dsh-vscode-connector#main",
     "@caorenmei/dsh-workspace-permission": "github:caorenmei/dsh-workspace-permission#main",
     "@caorenmei/dsh-worktree-mode": "github:caorenmei/dsh-worktree-mode#main",
-    "@chromoany/dsh-notify-me": "npm:dsh-notify-me@^1.28.18",
     "@caorenmei/dsh-workspace-status": "github:caorenmei/dsh-workspace-status#main",
-    "@lkzc19/dsh-workspace-virtual-groups": "^0.4.0"
+    "@lkzc19/dsh-workspace-virtual-groups": "^0.4.0",
+    "dsh-mobile-plugin": "^0.5.223",
+    "dsh-no-enter-send": "^1.2.0",
+    "dsh-notify-me": "^1.28.18",
+    "dsh-remote": "^2.1.2"
   }
 }

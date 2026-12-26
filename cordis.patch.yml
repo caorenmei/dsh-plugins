@@ -28,7 +28,7 @@
 
     # Desktop notification alerts; row id matches upstream patch (notify-me).
     - id: notify-me
-      name: '@chromoany/dsh-notify-me'
+      name: dsh-notify-me
       config: {}
 
     # Sidebar virtual workspace groups; row id matches upstream patch.
@@ -41,3 +41,16 @@
     - id: workspace-status
       name: '@caorenmei/dsh-workspace-status'
       config: {}
+
+    # Enter inserts a line break unless the pointer hovers the send button.
+    - id: dsh-no-enter-send
+      name: dsh-no-enter-send
+      config: {}
+
+    # SSH remote workspaces; upstream patch inserts this row without config.
+    - id: dsh-remote
+      name: dsh-remote
+
+    # AI-HUB mobile plugin: mobile API and relay client for the DSH mobile app.
+    - id: dsh-mobile
+      name: dsh-mobile-plugin
