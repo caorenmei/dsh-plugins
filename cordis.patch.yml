@@ -1,7 +1,6 @@
 # dsh-plugins bundle patch layer.
 # External child packages are listed in package.json dependencies under their
-# installed package names: author-scoped names or scoped npm aliases matching the
-# row `name` below.
+# upstream package names matching the row `name` below.
 # worktree is a built-in DSH service row resolved from the DSH installation
 # (intentionally not duplicated in dependencies).
 
@@ -46,11 +45,3 @@
     - id: dsh-no-enter-send
       name: dsh-no-enter-send
       config: {}
-
-    # SSH remote workspaces; upstream patch inserts this row without config.
-    - id: dsh-remote
-      name: dsh-remote
-
-    # AI-HUB mobile plugin: mobile API and relay client for the DSH mobile app.
-    - id: dsh-mobile
-      name: dsh-mobile-plugin

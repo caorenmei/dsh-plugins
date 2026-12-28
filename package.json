@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugins",
-  "version": "0.4.1",
-  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, dsh-remote, dsh-no-enter-send, and dsh-mobile-plugin.",
+  "version": "0.5.0",
+  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, and dsh-no-enter-send.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -15,7 +15,7 @@
     "bundle"
   ],
   "engines": {
-    "dsh": ">=0.3.0-rc.5 <0.4.0-0"
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
   },
   "exports": {
     "./locale/*.json": "./locale/*.json",
@@ -35,14 +35,12 @@
     "update:plugins": "pnpm install"
   },
   "dependencies": {
-    "@caorenmei/dsh-vscode-connector": "github:caorenmei/dsh-vscode-connector#main",
-    "@caorenmei/dsh-workspace-permission": "github:caorenmei/dsh-workspace-permission#main",
+    "@caorenmei/dsh-vscode-connector": "git+https://github.com/caorenmei/dsh-vscode-connector.git#main",
+    "@caorenmei/dsh-workspace-permission": "git+https://github.com/caorenmei/dsh-workspace-permission.git#main",
+    "@caorenmei/dsh-workspace-status": "git+https://github.com/caorenmei/dsh-workspace-status.git#main",
     "@caorenmei/dsh-worktree-mode": "github:caorenmei/dsh-worktree-mode#main",
-    "@caorenmei/dsh-workspace-status": "github:caorenmei/dsh-workspace-status#main",
     "@lkzc19/dsh-workspace-virtual-groups": "^0.4.0",
-    "dsh-mobile-plugin": "^0.5.223",
     "dsh-no-enter-send": "^1.2.0",
-    "dsh-notify-me": "^1.28.18",
-    "dsh-remote": "^2.1.2"
+    "dsh-notify-me": "^1.28.19"
   }
 }
