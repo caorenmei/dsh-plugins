@@ -8,3 +8,5 @@ allowBuilds:
   '@caorenmei/dsh-workspace-status@git+https://github.com/caorenmei/dsh-workspace-status.git': true
   '@caorenmei/dsh-workspace-permission@git+https://github.com/caorenmei/dsh-workspace-permission.git': true
   '@caorenmei/dsh-worktree-mode@git+https://github.com/caorenmei/dsh-worktree-mode.git': true
+minimumReleaseAgeExclude:
+  - dsh-context@0.101.2

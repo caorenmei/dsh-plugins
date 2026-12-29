@@ -45,3 +45,7 @@
     - id: dsh-no-enter-send
       name: dsh-no-enter-send
       config: {}
+
+    # Context insight and management: dashboard, /context command and Fleet view.
+    - id: dsh-context
+      name: dsh-context

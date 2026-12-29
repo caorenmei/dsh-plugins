@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugins",
-  "version": "0.5.0",
-  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, and dsh-no-enter-send.",
+  "version": "0.5.1",
+  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, dsh-no-enter-send, and dsh-context.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -40,6 +40,7 @@
     "@caorenmei/dsh-workspace-status": "git+https://github.com/caorenmei/dsh-workspace-status.git#main",
     "@caorenmei/dsh-worktree-mode": "github:caorenmei/dsh-worktree-mode#main",
     "@lkzc19/dsh-workspace-virtual-groups": "^0.4.0",
+    "dsh-context": "^0.101.2",
     "dsh-no-enter-send": "^1.2.0",
     "dsh-notify-me": "^1.28.19"
   }

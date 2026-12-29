@@ -13,6 +13,7 @@
 | `@lkzc19/dsh-workspace-virtual-groups`（行 id `workspace-virtual-groups`） | `^0.4.0`（npm） | 启用 | 侧边栏工作区手动虚拟分组：内置默认组、多层嵌套创建/重命名/删除、拖拽归组与排序；「视图选项 → 分组方式」可选「按虚拟分组」，项目仍在原目录、不改官方工作区数据 | [dsh-workspace-virtual-groups](https://github.com/lkzc19/dsh-workspace-virtual-groups) |
 | `@caorenmei/dsh-workspace-status`（行 id `workspace-status`） | `github:caorenmei/dsh-workspace-status#main` | 启用 | 只显示图标的工作区与虚拟分组会话状态：会话运行时在工作区行和分组行转圈，阻塞（计划待审、审批/提权、等待回答等）时显示与会话行相同的待处理点；阻塞优先于运行，穿透到祖先分组，无计数、文字、悬停明细或设置，不替换官方侧栏 | [dsh-workspace-status](https://github.com/caorenmei/dsh-workspace-status) |
 | `dsh-no-enter-send`（行 id `dsh-no-enter-send`） | `^1.2.0`（npm） | 启用 | 输入框默认 Enter 只换行不发送，发送按钮旁提示「已屏蔽Enter发送」；鼠标悬停发送按钮时 Enter 恢复发送并高亮「点击Enter发送」；Shift+Enter 换行、IME 组字与菜单不受影响；纯前端插件，无设置项 | [dsh-no-enter-send](https://github.com/pokereva/dsh-no-enter-send) |
+| `dsh-context`（行 id `dsh-context`） | `^0.101.2`（npm） | 启用 | 上下文洞察与管理：一级侧栏「上下文」总览页、会话内 Context 标签页、右侧边栏 Context 面板、多 Agent 协作 Fleet 视图与 `/context` 斜杠命令；在「插件」页条目配置中调整选项 | [dsh-context](https://github.com/bowenliang123/dsh-context) |
 | 内置行 `worktree`（`@deepseek-ai/dsh-experimental-worktree`） | 无（宿主内置包） | 启用 | 内置 `worktrees` 服务与 `workingDirectory` 集成，供 `worktree-mode` 调用 | DSH 安装目录内置 |
 
 关于 `worktree` 内置行：它解析自当前 DSH 安装目录自带的 `@deepseek-ai/dsh-experimental-worktree`，因此**故意不写进本合集的 `dependencies`**——避免从 npm 拉取第二份副本导致 `worktrees` 服务或模块实例重复。
@@ -47,11 +48,17 @@
 - **行为**：Enter 平时被拦截并重放为 Shift+Enter 插入换行，发送按钮左侧胶囊提示「已屏蔽Enter发送」；鼠标停在发送按钮上时 Enter 原样放行、恢复发送并提示高亮为「点击Enter发送」；Shift+Enter 始终换行，IME 组字、`/` 与 `@` 菜单、输入框外以及发送按钮禁用时保持各自原生行为。只拦截编辑器区域，不提供设置项。
 - **兼容性**：没有 `engines.dsh`/peer 声明；上游 README 的实测记录为 DSH `0.2.2-rc.1`、`0.2.2-rc.3`，依赖 `data-composer-*` 属性、发送按钮的 `aria-busy`/`aria-haspopup` 语义、`conversation.input.right` 槽位与 `dsh.bundle.patch`/`dsh.client`。核对 DSH `0.4.0-rc.1` 源码确认这些 DOM 属性与槽位仍存在；但 0.4 中上传中的附件缩略图与停止状态按钮也带 `aria-busy`（且无 `aria-haspopup`），特定状态下可能触发悬停放行/高亮误判，实际键盘/鼠标行为需在实机使用中留意。
 
+关于 `dsh-context`（上下文洞察与管理，上游 `bowenliang123/dsh-context`，npm 包 `dsh-context`）：
+- **走 npm 预构建包，不要用 git 安装**：`^0.101.2` 的 tarball 自带预构建 `lib/index.js` 与 `lib/client.js`、多语言 locale 和 `icon.svg`。上游 `package.json` 的 `prepare` 脚本依赖 `bun` 和 `husky`（面向源码开发），若改用 GitHub git 依赖会因缺少 bun/构建审批而失败；从 npm registry 安装不会执行 `prepare`，也不需改 `allowBuilds`。
+- **上游补丁只插入自身**：行 `id` 与 `name` 均为 `dsh-context`（与包名、客户端模块 id 一致），不设置额外 `config`、不禁用或覆盖任何官方行；Host 强注入 `sessionProjections`（DSH `dsh-base` 内置提供）。
+- **功能与入口**：跨会话「上下文」总览一级侧栏面板、会话内 Context 仪表板标签页、右侧边栏 Context 面板（含 Agent 网络）、Fleet 多 Agent 协作视图，以及 `/context` 斜杠命令；配置项在「插件」页 `dsh-context` 条目的配置区调整。
+- **兼容性**：`engines.dsh` 明确包含 `>=0.4.0-rc.1` 与 `>=0.3.0-rc.5`（`^0.2.x` 亦支持），Node 要求 `^22.19.0 || >=24.0.0`，兼容本机 DSH 内置 Node `24.22.3`。与合集现有插件无已知命令/行冲突。
+
 兼容目标 DSH 版本：`^0.3.0-rc.5 || ^0.4.0-rc.1`（覆盖 `0.3.0-rc.5` 至 `0.3.x`、`0.4.0-rc.1` 至 `0.4.x`；已在 DSH `0.4.0-rc.1` 上验证合集加载与插件激活）。各子插件自身的 `engines.dsh` 检查仍会独立执行。
 
 ## 重要注意事项
 
-- **不要与单独安装的子插件并存**：本合集已经通过自己的 `cordis.patch.yml` 挂载了 `dsh-vscode-connector`、`worktree`、`worktree-mode`、`workspace-permission`、`notify-me`、`workspace-virtual-groups`、`workspace-status` 和 `dsh-no-enter-send` 行。如果 profile 里还单独安装并启用了 `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`、`@caorenmei/dsh-worktree-mode`、`@caorenmei/dsh-workspace-status` 或 `dsh-no-enter-send`（以及已移除的 `dsh-remote`、`dsh-mobile-plugin`、`ds-harness-remote`、`dsh-group-status`）Bundle，同名行/服务会被重复挂载，导致 Loader 行冲突、界面重复注入、`/workspace-permission` 命令或本地路由重复注册。请先移除独立 Bundle，只保留本合集。
+- **不要与单独安装的子插件并存**：本合集已经通过自己的 `cordis.patch.yml` 挂载了 `dsh-vscode-connector`、`worktree`、`worktree-mode`、`workspace-permission`、`notify-me`、`workspace-virtual-groups`、`workspace-status`、`dsh-no-enter-send` 和 `dsh-context` 行。如果 profile 里还单独安装并启用了 `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`、`@caorenmei/dsh-worktree-mode`、`@caorenmei/dsh-workspace-status`、`dsh-no-enter-send` 或 `dsh-context`（以及已移除的 `dsh-remote`、`dsh-mobile-plugin`、`ds-harness-remote`、`dsh-group-status`）Bundle，同名行/服务会被重复挂载，导致 Loader 行冲突、界面重复注入、`/workspace-permission` 命令或本地路由重复注册。请先移除独立 Bundle，只保留本合集。
 - **`dsh-remote` 与 `dsh-mobile-plugin` 已移除**：自 `v0.5.0` 起本合集不再依赖或挂载 `dsh-remote`（行 `dsh-remote`）与 `dsh-mobile-plugin`（行 `dsh-mobile`）。
   - 移除 `dsh-remote` 的原因：`2.1.2`/`2.2.0`（含当前 GitHub `main`）的 `engines.dsh` 白名单只到 `0.4.0-alpha.1`，且 `workspaceFiles` 在 DSH 0.4 改用 `location` 与 `roots` 后会导致其远端文件路由静默失效（上游 issue #659，适配 PR #660 尚未合并发版）。如需恢复，请等上游发布明确支持 DSH 0.4.0-rc 的新版本后重新加入。
   - 移除后 `rw_*` 工具、`/dsh-remote/*` 路由、移动 API（`/api/mobile/v1`）及对应侧栏入口不再由本合集提供；`$DSH_HOME` 下已有的配置、凭据与数据文件不会自动删除。
@@ -59,9 +66,9 @@
 - **DS-Bot 已移除**：本合集不再依赖 `ds-bot`，不再挂载 `bot`、`web-search-auto`、`web-fetch-auto` 行，也不再覆盖官方 `web` 行的 provider 配置或禁用官方 `ui-settings-general`；官方侧栏与官方设置壳已恢复。此前 DS-Bot 写入的 `$DSH_HOME/bot` 数据与 Bot Sessions 不会自动删除；如曾单独安装 `ds-bot` 或旧 `dsh-bot` Bundle，也请从 profile 中移除，以免继续占用 `bot` 行或设置壳。
 - **插件页形态**：插件页只显示 `dsh-plugins` 一个合集 Bundle，展开可看到合集内的各插件行；不再有两个独立的子 Bundle 条目。关闭或移除合集将同时停用或移除合集挂载的所有行。
 - **不包含的内容**：不打包第三方插件源码（全部外部子插件均通过 `dependencies` 从 GitHub 或 npm 安装），也不包含个人 `cordis.patch.yml` 里的模型供应商、API Key 环境变量名、默认模型或界面偏好设置。
-- **依赖键命名（直接用上游真实包名，不造别名）**：`dependencies` 键与挂载行 `name` 直接使用上游实际发布的包名。`dsh-notify-me`、`dsh-no-enter-send` 是上游真实的无 scope npm 包名，包内 `package.json` 的 `name`、客户端模块 `id` 与行 `name` 原生一致，因此直接声明，不使用 npm alias，也不需要 `patches/` 或 `patchedDependencies`。自有 `@caorenmei/*` 与 `@lkzc19/dsh-workspace-virtual-groups` 是上游真实 scoped 包名，继续原样声明；只有上游真正发布的 scoped 包名才带 `@`。
+- **依赖键命名（直接用上游真实包名，不造别名）**：`dependencies` 键与挂载行 `name` 直接使用上游实际发布的包名。`dsh-notify-me`、`dsh-no-enter-send`、`dsh-context` 是上游真实的无 scope npm 包名，包内 `package.json` 的 `name`、客户端模块 `id` 与行 `name` 原生一致，因此直接声明，不使用 npm alias，也不需要 `patches/` 或 `patchedDependencies`。自有 `@caorenmei/*` 与 `@lkzc19/dsh-workspace-virtual-groups` 是上游真实 scoped 包名，继续原样声明；只有上游真正发布的 scoped 包名才带 `@`。
 - **关闭并删除 `pnpm-lock.yaml`（不写死 `version`）**：`pnpm-workspace.yaml` 已设置 **`lockfile: false`**，`.gitignore` 已忽略 `pnpm-lock.yaml`，仓库**不生成也不提交锁文件**。这样就不存在锁文件在 `dependencies` 下自动把 `version` 写死为具体 commit SHA / 版本号的问题；每次运行 `pnpm install` 都会实时按 `#main` 分支与 npm 版本范围重新解析最新版本。注：若 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude` 下出现 `dsh-notify-me@...` 等条目，那是 pnpm 11 自动写入的「发布龄 24 小时门禁豁免名单」而非版本锁定，版本超过发布时间 24 小时后可随时手动删掉这些条目。
-- **GitHub 子依赖与自动构建**：`dsh-worktree-mode`、`dsh-workspace-permission` 和 `dsh-workspace-status` 的 `lib/` 构建产物不入库，通过各自 `package.json` 的 `prepare` 脚本在 `pnpm install` 拉取 git 依赖时自动构建；`pnpm-workspace.yaml` 的 `allowBuilds` 已按 `包名@git+https://github.com/...git` 键放行这三个仓库的构建。注意 `dsh-worktree-mode` 的 `prepare` 内部会再调用一次 `pnpm install`，因此执行 `pnpm install` 时 **PATH 中需要有可执行的 `pnpm` 命令**（本机若直接用 `node .../pnpm.mjs` 而没有全局 `pnpm`，请先放一个指向该 `pnpm.mjs` 的临时 `pnpm.cmd` 到 PATH 目录）。`dsh-no-enter-send`、`dsh-notify-me` 是 npm 预构建发布包，没有安装生命周期脚本，不需要新增 `allowBuilds`。
+- **GitHub 子依赖与自动构建**：`dsh-worktree-mode`、`dsh-workspace-permission` 和 `dsh-workspace-status` 的 `lib/` 构建产物不入库，通过各自 `package.json` 的 `prepare` 脚本在 `pnpm install` 拉取 git 依赖时自动构建；`pnpm-workspace.yaml` 的 `allowBuilds` 已按 `包名@git+https://github.com/...git` 键放行这三个仓库的构建。注意 `dsh-worktree-mode` 的 `prepare` 内部会再调用一次 `pnpm install`，因此执行 `pnpm install` 时 **PATH 中需要有可执行的 `pnpm` 命令**（本机若直接用 `node .../pnpm.mjs` 而没有全局 `pnpm`，请先放一个指向该 `pnpm.mjs` 的临时 `pnpm.cmd` 到 PATH 目录）。`dsh-no-enter-send`、`dsh-notify-me`、`dsh-context` 是 npm 预构建发布包，安装依赖时不会执行构建 `prepare` 脚本（`dsh-context` 源码里的 `prepare` 依赖 bun，仅在 npm 安装方式下天然规避），不需要新增 `allowBuilds`。
 
 ## 安装方式
 
@@ -86,7 +93,7 @@
    link:D:\Users\caoren\source\repos\dsh-plugins
    ```
 
-   **不要再单独添加这些子插件（`@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@caorenmei/dsh-worktree-mode`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`、`@caorenmei/dsh-workspace-status`、`dsh-no-enter-send`）各自的 GitHub、npm 或本地 Bundle**，否则同一插件会被重复挂载。已移除的 `dsh-remote`、`dsh-mobile-plugin`、`ds-bot`/`dsh-bot`、`dsh-group-status` 与 `ds-harness-remote` 不应再单独安装，除非明确决定脱离本合集独立使用。
+   **不要再单独添加这些子插件（`@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`@caorenmei/dsh-worktree-mode`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`、`@caorenmei/dsh-workspace-status`、`dsh-no-enter-send`、`dsh-context`）各自的 GitHub、npm 或本地 Bundle**，否则同一插件会被重复挂载。已移除的 `dsh-remote`、`dsh-mobile-plugin`、`ds-bot`/`dsh-bot`、`dsh-group-status` 与 `ds-harness-remote` 不应再单独安装，除非明确决定脱离本合集独立使用。
 
 注意事项：
 - 合集通过 `link:` 链接到 profile，因此**不要移动或删除 `dsh-plugins` 目录本身**（子插件安装到合集自己的 `node_modules`，不依赖本地同级子仓库目录）；修改合集 `package.json` 的 `dependencies` 或 `cordis.patch.yml` 后，先在合集目录执行 `pnpm install` 更新 `node_modules`，再重载本合集。
@@ -107,7 +114,8 @@ github:caorenmei/dsh-plugins#main
 - `dsh-notify-me` 使用 npm 版本范围 `^1.28.19` 跟踪 npm 兼容范围内的最新发布版本（不写死补丁版本号）；
 - `@lkzc19/dsh-workspace-virtual-groups` 使用 npm 版本范围 `^0.4.0` 跟踪 npm 兼容范围内的最新发布版本（不写死补丁版本号）；
 - `@caorenmei/dsh-workspace-status` 使用 `github:caorenmei/dsh-workspace-status#main` 跟踪插件 GitHub 仓库的 **`main` 分支**；先推送插件改动，再刷新合集依赖；
-- `dsh-no-enter-send` 使用 npm 版本范围 `^1.2.0` 跟踪兼容范围内的最新稳定发布版本（不写死补丁版本号），依赖键与行 `name` 直接用原生包名。
+- `dsh-no-enter-send` 使用 npm 版本范围 `^1.2.0` 跟踪兼容范围内的最新稳定发布版本（不写死补丁版本号），依赖键与行 `name` 直接用原生包名；
+- `dsh-context` 使用 npm 版本范围 `^0.101.2` 跟踪 npm 兼容范围内的最新稳定发布版本（不写死补丁版本号），依赖键与行 `name` 直接用原生包名，保持从 npm 安装以避免上游基于 bun 的 `prepare` 脚本。
 
 ### 如何拉取所有子插件的最新版本
 
