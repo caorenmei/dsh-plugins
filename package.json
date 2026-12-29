@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugins",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, dsh-no-enter-send, and dsh-context.",
   "type": "module",
   "license": "MIT",

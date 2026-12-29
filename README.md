@@ -7,18 +7,21 @@
 | 插件包 / 行 | 依赖声明 | 默认状态 | 说明 | 来源 |
 | --- | --- | --- | --- | --- |
 | `@caorenmei/dsh-vscode-connector`（行 id `dsh-vscode-connector`） | `github:caorenmei/dsh-vscode-connector#main` | 启用 | DSH 连接器：通过统一协议接入 `vscode-agent-bridge`，以 OpenCode 格式引用文本（`@路径#L行号`）插入文件与行号引用 | [dsh-vscode-connector](https://github.com/caorenmei/dsh-vscode-connector) |
-| `@caorenmei/dsh-worktree-mode`（行 id `worktree-mode`） | `github:caorenmei/dsh-worktree-mode#main` | 启用 | 标准模式下的「本地 / 工作树」与「基准分支」下拉、首消息分支名强制确认与原子工作树创建、侧边栏工作树图标 | [dsh-worktree-mode](https://github.com/caorenmei/dsh-worktree-mode) |
+| `@caorenmei/dsh-worktree-mode`（行 id `worktree-mode`） | `github:caorenmei/dsh-worktree-mode#main` | **停用（`disabled: true`）** | 标准模式下的「本地 / 工作树」与「基准分支」下拉、首消息分支名强制确认与原子工作树创建、侧边栏工作树图标。自 v0.5.2 起默认停用，由官方 `forge-bundle` 提供工作树；保留行与配置供按需开启 | [dsh-worktree-mode](https://github.com/caorenmei/dsh-worktree-mode) |
 | `@caorenmei/dsh-workspace-permission`（行 id `workspace-permission`） | `github:caorenmei/dsh-workspace-permission#main` | 启用 | 按工作区 `.dsh/permission.json`（Claude Code `permissions` 风格）扩展沙箱权限：`additionalDirectories` 额外可写目录、子进程直接提权（`allow` 命令命中时按 `allowTargetMode` 运行）/自动批准、`deny`/`ask` 规则（优先级 `deny > ask > allow`），热重载与 `/workspace-permission` 命令 | [dsh-workspace-permission](https://github.com/caorenmei/dsh-workspace-permission) |
 | `dsh-notify-me`（行 id `notify-me`） | `^1.28.19`（npm） | 启用 | 桌面/系统消息提醒：离开 DSH 页面也能收到「需要你操作」与「回复完成」提醒（系统通知、提示音、标签页标题标记），支持审批快捷按钮；Windows 原生通知默认开启 | [dsh-notify-me](https://github.com/chromoany/dsh-notify-me) |
 | `@lkzc19/dsh-workspace-virtual-groups`（行 id `workspace-virtual-groups`） | `^0.4.0`（npm） | 启用 | 侧边栏工作区手动虚拟分组：内置默认组、多层嵌套创建/重命名/删除、拖拽归组与排序；「视图选项 → 分组方式」可选「按虚拟分组」，项目仍在原目录、不改官方工作区数据 | [dsh-workspace-virtual-groups](https://github.com/lkzc19/dsh-workspace-virtual-groups) |
 | `@caorenmei/dsh-workspace-status`（行 id `workspace-status`） | `github:caorenmei/dsh-workspace-status#main` | 启用 | 只显示图标的工作区与虚拟分组会话状态：会话运行时在工作区行和分组行转圈，阻塞（计划待审、审批/提权、等待回答等）时显示与会话行相同的待处理点；阻塞优先于运行，穿透到祖先分组，无计数、文字、悬停明细或设置，不替换官方侧栏 | [dsh-workspace-status](https://github.com/caorenmei/dsh-workspace-status) |
 | `dsh-no-enter-send`（行 id `dsh-no-enter-send`） | `^1.2.0`（npm） | 启用 | 输入框默认 Enter 只换行不发送，发送按钮旁提示「已屏蔽Enter发送」；鼠标悬停发送按钮时 Enter 恢复发送并高亮「点击Enter发送」；Shift+Enter 换行、IME 组字与菜单不受影响；纯前端插件，无设置项 | [dsh-no-enter-send](https://github.com/pokereva/dsh-no-enter-send) |
 | `dsh-context`（行 id `dsh-context`） | `^0.101.2`（npm） | 启用 | 上下文洞察与管理：一级侧栏「上下文」总览页、会话内 Context 标签页、右侧边栏 Context 面板、多 Agent 协作 Fleet 视图与 `/context` 斜杠命令；在「插件」页条目配置中调整选项 | [dsh-context](https://github.com/bowenliang123/dsh-context) |
-| 内置行 `worktree`（`@deepseek-ai/dsh-experimental-worktree`） | 无（宿主内置包） | 启用 | 内置 `worktrees` 服务与 `workingDirectory` 集成，供 `worktree-mode` 调用 | DSH 安装目录内置 |
+| 内置行 `worktree`（`@deepseek-ai/dsh-experimental-worktree`） | 无（宿主内置包） | 启用 | 内置 `worktrees` 服务与 `workingDirectory` 集成，供官方工作树功能与 `worktree-mode` 共用 | DSH 安装目录内置 |
 
-关于 `worktree` 内置行：它解析自当前 DSH 安装目录自带的 `@deepseek-ai/dsh-experimental-worktree`，因此**故意不写进本合集的 `dependencies`**——避免从 npm 拉取第二份副本导致 `worktrees` 服务或模块实例重复。
+关于 `worktree` 内置行：它解析自当前 DSH 安装目录自带的 `@deepseek-ai/dsh-experimental-worktree`，因此**故意不写进本合集的 `dependencies`**——避免从 npm 拉取第二份副本导致 `worktrees` 服务或模块实例重复。官方 `@deepseek-ai/dsh-experimental-forge-bundle`（或 `tool-worktree` 包）也会声明同一个 `worktree` 行，属于同包同一服务的合并，不会重复挂载底层实例。
 
-工作树相关行的协作关系：内置 `worktree` 行提供底层 `worktrees` 服务，`worktree-mode` 在其上提供工作位置选择器、首消息分支确认与工作树创建；两者都由本合集同一个 `cordis.patch.yml` 挂载，关闭或移除整个合集时都会随合集一起停用/卸载。
+工作树相关行的协作关系与默认状态：
+- 内置 `worktree` 行默认启用，提供底层 `worktrees` 服务（官方 `forge-bundle` / `tool-worktree` 也共用此服务）。
+- `worktree-mode` 自 v0.5.2 起在合集 `cordis.patch.yml` 中设为 **`disabled: true`（默认停用）**，但其依赖与 `config` 仍保留。原因是 DSH `0.4` 官方 `@deepseek-ai/dsh-experimental-forge-bundle` 已提供工作树开关（`worktree-ui`）与模型工具（`enter_worktree`/`exit_worktree`），两套同时启用会在新建会话页出现两套选择器，并在侧栏悬停卡 `sidebar.session.row.hover` 叠加重复信息。
+- 如需重新启用 `worktree-mode`：先在「插件」页关闭官方 `forge-bundle`（或只关闭其中的 `worktree-ui`、`tool-worktree` 行），再将本合集的 `worktree-mode` 行切换为启用；不要把单独安装的 `@caorenmei/dsh-worktree-mode` Bundle 一起打开。
 
 关于 `@caorenmei/dsh-workspace-permission`（自定义插件，工作区权限规则）：
 - **按会话有效工作目录读取** `<workspace>/.dsh/permission.json`（取 `ctx.workingDirectory.get(session)`，与沙箱 `workspaceRoot` 同源，**不是向上查找的 Git 根**；随工作目录移动自动切换）。格式为 `permissions.allow` / `deny` / `ask` / `additionalDirectories`（也兼容顶层直接写这四个字段）。文件不存在时按无规则运行，绝不自动创建。
@@ -58,7 +61,7 @@
 
 ## 重要注意事项
 
-- **不要与单独安装的子插件并存**：本合集已经通过自己的 `cordis.patch.yml` 挂载了 `dsh-vscode-connector`、`worktree`、`worktree-mode`、`workspace-permission`、`notify-me`、`workspace-virtual-groups`、`workspace-status`、`dsh-no-enter-send` 和 `dsh-context` 行。如果 profile 里还单独安装并启用了 `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`、`@caorenmei/dsh-worktree-mode`、`@caorenmei/dsh-workspace-status`、`dsh-no-enter-send` 或 `dsh-context`（以及已移除的 `dsh-remote`、`dsh-mobile-plugin`、`ds-harness-remote`、`dsh-group-status`）Bundle，同名行/服务会被重复挂载，导致 Loader 行冲突、界面重复注入、`/workspace-permission` 命令或本地路由重复注册。请先移除独立 Bundle，只保留本合集。
+- **不要与单独安装的子插件并存**（其中 `worktree-mode` 默认停用，需与官方 `forge-bundle` 的工作树 UI 互斥开启）：本合集通过自己的 `cordis.patch.yml` 声明了 `dsh-vscode-connector`、`worktree`、`worktree-mode`、`workspace-permission`、`notify-me`、`workspace-virtual-groups`、`workspace-status`、`dsh-no-enter-send` 和 `dsh-context` 行。如果 profile 里还单独安装并启用了 `@caorenmei/dsh-vscode-connector`、`@caorenmei/dsh-workspace-permission`、`dsh-notify-me`、`@lkzc19/dsh-workspace-virtual-groups`、`@caorenmei/dsh-worktree-mode`、`@caorenmei/dsh-workspace-status`、`dsh-no-enter-send` 或 `dsh-context`（以及已移除的 `dsh-remote`、`dsh-mobile-plugin`、`ds-harness-remote`、`dsh-group-status`）Bundle，同名行/服务会被重复挂载，导致 Loader 行冲突、界面重复注入、`/workspace-permission` 命令或本地路由重复注册。请先移除独立 Bundle，只保留本合集。
 - **`dsh-remote` 与 `dsh-mobile-plugin` 已移除**：自 `v0.5.0` 起本合集不再依赖或挂载 `dsh-remote`（行 `dsh-remote`）与 `dsh-mobile-plugin`（行 `dsh-mobile`）。
   - 移除 `dsh-remote` 的原因：`2.1.2`/`2.2.0`（含当前 GitHub `main`）的 `engines.dsh` 白名单只到 `0.4.0-alpha.1`，且 `workspaceFiles` 在 DSH 0.4 改用 `location` 与 `roots` 后会导致其远端文件路由静默失效（上游 issue #659，适配 PR #660 尚未合并发版）。如需恢复，请等上游发布明确支持 DSH 0.4.0-rc 的新版本后重新加入。
   - 移除后 `rw_*` 工具、`/dsh-remote/*` 路由、移动 API（`/api/mobile/v1`）及对应侧栏入口不再由本合集提供；`$DSH_HOME` 下已有的配置、凭据与数据文件不会自动删除。

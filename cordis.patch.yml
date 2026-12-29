@@ -11,8 +11,13 @@
     - id: worktree
       name: '@deepseek-ai/dsh-experimental-worktree'
 
+    # Disabled by default: official @deepseek-ai/dsh-experimental-forge-bundle
+    # (worktree-ui + tool-worktree) provides worktrees; enabling both causes dual
+    # New Session selectors and duplicate hover-card entries. Kept with config
+    # so it can be re-enabled on the Plugins page when official UI is off.
     - id: worktree-mode
       name: '@caorenmei/dsh-worktree-mode'
+      disabled: true
       config:
         candidateCount: 4
         branchPrefix: ''
