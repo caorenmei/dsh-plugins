@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugins",
-  "version": "0.5.2",
-  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, dsh-no-enter-send, and dsh-context.",
+  "version": "0.7.0",
+  "description": "Personal non-builtin DSH plugin pack: @caorenmei/dsh-vscode-connector, @caorenmei/dsh-workspace-permission, @caorenmei/dsh-worktree-mode, @lkzc19/dsh-workspace-virtual-groups, @caorenmei/dsh-workspace-status, dsh-notify-me, dsh-no-enter-send, dsh-context, dsh-chatgpt-sub, and ds-harness-remote.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -18,10 +18,15 @@
     "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
   },
   "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
   },
   "files": [
+    "index.js",
+    "client.js",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg"
@@ -29,6 +34,10 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
     }
   },
   "scripts": {
@@ -40,6 +49,8 @@
     "@caorenmei/dsh-workspace-status": "git+https://github.com/caorenmei/dsh-workspace-status.git#main",
     "@caorenmei/dsh-worktree-mode": "github:caorenmei/dsh-worktree-mode#main",
     "@lkzc19/dsh-workspace-virtual-groups": "^0.4.0",
+    "ds-harness-remote": "^0.7.0",
+    "dsh-chatgpt-sub": "^1.1.4",
     "dsh-context": "^0.101.2",
     "dsh-no-enter-send": "^1.2.0",
     "dsh-notify-me": "^1.28.19"

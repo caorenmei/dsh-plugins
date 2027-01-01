@@ -54,3 +54,26 @@
     # Context insight and management: dashboard, /context command and Fleet view.
     - id: dsh-context
       name: dsh-context
+
+    # ChatGPT subscription OAuth and multi-account management; upstream row id is
+    # chatgpt-subscription. Mounted from npm range ^1.1.4 in dependencies.
+    - id: chatgpt-subscription
+      name: dsh-chatgpt-sub
+      config: {}
+
+    # Remote terminals run as the host user outside Agent approvals. Opt in separately.
+    - id: ds-harness-remote
+      name: ds-harness-remote
+      inject:
+        - webServer
+      config:
+        enabled: true
+        role: host
+        serverUrl: https://dsh.r2049.cn
+        terminal:
+          enabled: false
+
+    # Expose ChatGPT and Remote bundle settings on their component rows.
+    - id: dsh-plugins
+      name: dsh-plugins
+      config: {}
